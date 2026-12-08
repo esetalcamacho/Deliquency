@@ -1,0 +1,14 @@
+USE ROLE DEV_PA_COE_FIN_RW;
+USE SECONDARY ROLES ALL;
+USE WAREHOUSE AGENT_WH;
+USE DATABASE DEV_PA_COE_FIN_DB;
+USE SCHEMA DEV_PA_COE_FIN_DB.DELINQUENCY;
+
+-- Add new columns introduced in the 2026-11 file layout.
+-- Existing rows (2026-10) will have NULL in these columns.
+-- IF NOT EXISTS makes the script safe to re-run.
+ALTER TABLE DLQ_RAW_AMEX ADD COLUMN IF NOT EXISTS CARD_MARKET  VARCHAR;
+ALTER TABLE DLQ_RAW_AMEX ADD COLUMN IF NOT EXISTS ACCOUNT_TYPE VARCHAR;
+
+-- Verify: both columns should appear at the end of the list
+DESCRIBE TABLE DLQ_RAW_AMEX;
